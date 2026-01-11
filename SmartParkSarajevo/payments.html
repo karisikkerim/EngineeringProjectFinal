@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartParkSarajevo - Payments</title>
+<link rel="stylesheet" href="style.css">
+<!-- Font Awesome Free 6 -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+    /* ------------------------
+       Hero section
+    ------------------------ */
+    .hero-container {
+        display: flex;
+        width: 100%;
+        min-height: 300px;
+        position: relative;
+    }
+    .hero {
+        position: relative;
+        flex: 1;
+        text-align: center;
+    }
+    .hero-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(60%);
+    }
+    .hero-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    /* ------------------------
+       Hero side bars
+    ------------------------ */
+    .hero-side {
+        width: 50px;
+        background-color: #2ecc71;
+    }
+    .hero-side.left, .hero-side.right {
+        height: 100%; /* extend to bottom of container */
+    }
+    .hero-container .hero-side.left {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+    }
+    .hero-container .hero-side.right {
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+
+    /* ------------------------
+       Payment Methods Section
+    ------------------------ */
+    .payment-methods {
+        display: flex;
+        justify-content: space-around;
+        margin: 40px auto;
+        max-width: 900px;
+        flex-wrap: wrap;
+    }
+    .payment-card {
+        display: flex;
+        align-items: center;
+        width: 250px;
+        padding: 20px;
+        margin: 10px;
+        background-color: #f5f5f5;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+    .payment-card:hover {
+        transform: translateY(-5px);
+    }
+    .payment-card i {
+        font-size: 36px;
+        margin-right: 15px;
+        color: #3498db;
+    }
+    .payment-text h3 {
+        margin: 0 0 5px 0;
+        font-size: 20px;
+    }
+    .payment-text p {
+        margin: 0;
+        font-size: 14px;
+        color: #555;
+    }
+</style>
+</head>
+<body class="dashboard">
+
+<header>
+    <div class="header-container">
+        <!-- Left: SmartPark text + logo -->
+        <div class="header-left">
+            <div class="logo-text">SmartParkSarajevo</div>
+            <img src="images/logo123.png" alt="Logo" class="logo-img">
+        </div>
+
+        <!-- Centered navigation -->
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="subscribers.html">Subscribers</a>
+            <a href="reports.html">Reports</a>
+            <a href="payments.html">Payments</a>
+            <a href="occupied.html">Occupied Slots</a>
+            <a href="solar.html">Solar Stats</a>
+        </nav>
+    </div>
+
+    <!-- Phone number outside header-container -->
+    <div class="header-right">Contact us: +387 61 234 567</div>
+</header>
+
+<div class="page-wrapper">
+    <div class="side left"></div>
+
+    <div class="main-content">
+
+        <!-- ------------------------
+             Hero section
+        ------------------------ -->
+        <div class="hero-container">
+            <div class="hero-side left"></div>
+
+            <div class="hero">
+                <img src="images/payment1.jpg" alt="Hero Image" class="hero-img" />
+                <div class="hero-text">Payments Management - SmartParkSarajevo™ 2026</div>
+            </div>
+
+            <div class="hero-side right"></div>
+        </div>
+
+        <!-- ------------------------
+             Payment Methods Section
+        ------------------------ -->
+        <section>
+    <h2 style="text-align:center; margin-bottom:30px;">Payment Methods</h2>
+    <p style="text-align:center; max-width:700px; margin:0 auto 40px auto;">
+        Choose between three paiment methods we provide at SmartParkSarajevo™
+    </p>
+
+    <div class="payment-methods">
+        <div class="payment-card">
+            <i class="fas fa-credit-card"></i>
+            <div class="payment-text">
+                <h3>Card</h3>
+                <p>Pay securely with your debit or credit card. Fast and convenient.</p>
+            </div>
+        </div>
+        <div class="payment-card">
+            <i class="fas fa-money-bill"></i>
+            <div class="payment-text">
+                <h3>Cash</h3>
+                <p>Pay directly at the parking lot using cash. Exact change recommended.</p>
+            </div>
+        </div>
+        <div class="payment-card">
+            <i class="fas fa-sms"></i>
+            <div class="payment-text">
+                <h3>SMS</h3>
+                <p>Send an SMS to the designated number to pay remotely. Convenient for quick access.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    </div>
+    <div class="side right"></div>
+</div>
+
+<footer>
+    <!-- Social Media Left -->
+    <div class="footer-left">
+        <a href="https://www.instagram.com" target="_blank">
+            <i class="fab fa-instagram"></i><span class="social-text">Instagram: @SmartParkSa</span>
+        </a>
+        <a href="https://www.facebook.com" target="_blank">
+            <i class="fab fa-facebook-f"></i><span class="social-text">Facebook: @SmartParkSa</span>
+        </a>
+    </div>
+
+    <!-- Center Navigation Arrows -->
+    <div class="footer-center">
+        <button id="prevPage">&#8592;</button>
+        <button onclick="window.location.href='index.html'">&#8962;</button>
+        <button id="nextPage">&#8594;</button>
+    </div>
+
+    <!-- Footer Right -->
+    <div class="footer-right">
+        <span>SmartParkSarajevo &copy; 2026</span>
+    </div>
+</footer>
+
+<script>
+    const pages = [
+        "index.html",
+        "dashboard.html",
+        "subscribers.html",
+        "reports.html",
+        "payments.html",
+        "occupied.html",
+        "solar.html"
+    ];
+
+    // Highlight active link in header
+    function updateActiveLink() {
+        const navLinks = document.querySelectorAll('header nav a');
+        const currentPage = window.location.pathname.split("/").pop();
+        navLinks.forEach(link => {
+            if(link.getAttribute('href') === currentPage){
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    }
+    updateActiveLink(); // call on page load
+
+    // Footer arrows navigation
+    let currentIndex = pages.indexOf(window.location.pathname.split("/").pop());
+
+    document.getElementById("prevPage").addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + pages.length) % pages.length;
+        window.location.href = pages[currentIndex];
+    });
+
+    document.getElementById("nextPage").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % pages.length;
+        window.location.href = pages[currentIndex];
+    });
+
+    // Keyboard arrows
+    document.addEventListener('keydown', e => {
+        if(e.key === "ArrowRight"){
+            currentIndex = (currentIndex + 1) % pages.length;
+            window.location.href = pages[currentIndex];
+        } else if(e.key === "ArrowLeft"){
+            currentIndex = (currentIndex - 1 + pages.length) % pages.length;
+            window.location.href = pages[currentIndex];
+        }
+    });
+</script>
+
+</body>
+</html>

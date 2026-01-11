@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartParkSarajevo - Subscribers</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+    table {
+        width: 90%;
+        margin: 50px auto;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 12px;
+        border: 1px solid #ccc;
+        text-align: center;
+    }
+    th {
+        background-color: #3498db;
+        color: white;
+    }
+    td.paid-yes {
+        background-color: #2ecc71;
+        color: white;
+    }
+    td.paid-no {
+        background-color: #e74c3c;
+        color: white;
+    }
+    .sub-buttons {
+        margin: 20px auto;
+        text-align: center;
+    }
+    .sub-buttons button {
+        padding: 10px 20px;
+        margin: 0 5px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .sub-buttons button:hover {
+        background-color: #2980b9;
+    }
+
+    /* ------------------------
+       Hero section
+    ------------------------ */
+    .hero-container {
+        display: flex;
+        width: 100%;
+        min-height: 300px;
+        position: relative;
+    }
+    .hero {
+        position: relative;
+        flex: 1;
+        text-align: center;
+    }
+    .hero-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(60%);
+    }
+    .hero-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    /* ------------------------
+       Hero side bars
+    ------------------------ */
+    .hero-side {
+        width: 50px;
+        background-color: #2ecc71;
+    }
+    .hero-side.left, .hero-side.right {
+        height: 100%;
+    }
+    .hero-container .hero-side.left {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+    }
+    .hero-container .hero-side.right {
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+</style>
+</head>
+<body class="dashboard">
+
+<header>
+    <div class="header-container">
+        <div class="header-left">
+            <div class="logo-text">SmartParkSarajevo</div>
+            <img src="images/logo123.png" alt="Logo" class="logo-img">
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="subscribers.html">Subscribers</a>
+            <a href="reports.html">Reports</a>
+            <a href="payments.html">Payments</a>
+            <a href="occupied.html">Occupied Slots</a>
+            <a href="solar.html">Solar Stats</a>
+        </nav>
+    </div>
+    <div class="header-right">Contact us: +387 61 234 567</div>
+</header>
+
+<div class="page-wrapper">
+    <div class="side left"></div>
+    <div class="main-content">
+
+        <!-- ------------------------
+             Hero section
+        ------------------------ -->
+        <div class="hero-container">
+            <div class="hero-side left"></div>
+            <div class="hero">
+                <img src="images/subscribers1.jpg" alt="Hero Image" class="hero-img" />
+                <div class="hero-text">Subscriber Management - SmartParkSarajevo™ 2026</div>
+            </div>
+            <div class="hero-side right"></div>
+        </div>
+
+        <section>
+            <h2>Subscriber List</h2>
+            <table id="subTable">
+                <thead>
+                    <tr>
+                        <th>Car Name</th>
+                        <th>Plate</th>
+                        <th>Subscription Valid Until</th>
+                        <th>Paid?</th>
+                        <th>Payment Method</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div class="sub-buttons">
+                <button id="addSub">Add Subscriber</button>
+            </div>
+        </section>
+    </div>
+    <div class="side right"></div>
+</div>
+
+<footer>
+    <div class="footer-left">
+        <a href="https://www.instagram.com" target="_blank">
+            <i class="fab fa-instagram"></i><span class="social-text">Instagram: @SmartParkSa</span>
+        </a>
+        <a href="https://www.facebook.com" target="_blank">
+            <i class="fab fa-facebook-f"></i><span class="social-text">Facebook: @SmartParkSa</span>
+        </a>
+    </div>
+    <div class="footer-center">
+        <button id="prevPage">&#8592;</button>
+        <button onclick="window.location.href='index.html'">&#8962;</button>
+        <button id="nextPage">&#8594;</button>
+    </div>
+    <div class="footer-right">
+        <span>SmartParkSarajevo &copy; 2026</span>
+    </div>
+</footer>
+
+<script>
+const subTable = document.getElementById("subTable").getElementsByTagName('tbody')[0];
+const addSub = document.getElementById("addSub");
+
+// ------------------------
+// Unified parkingData access
+// ------------------------
+function getParkingData(){
+    return JSON.parse(localStorage.getItem('parkingData')) || {parkingSlots:[], subscribers:[], stats:{}};
+}
+function saveParkingData(data){
+    localStorage.setItem('parkingData', JSON.stringify(data));
+}
+
+// ------------------------
+// Load subscribers into table
+// ------------------------
+function loadSubscribers(){
+    subTable.innerHTML = '';
+    const parkingData = getParkingData();
+    parkingData.subscribers.forEach(sub => {
+        addSubscriberRow(sub.carName, sub.plate, sub.validity, sub.paid, sub.paymentMethod, false);
+    });
+}
+
+// ------------------------
+// Add subscriber row
+// ------------------------
+function addSubscriberRow(carName, plate, validity, paid, paymentMethod, save=true){
+    const row = subTable.insertRow();
+    row.insertCell(0).innerText = carName;
+    row.insertCell(1).innerText = plate;
+    row.insertCell(2).innerText = validity;
+    row.insertCell(3).innerText = paid ? "Yes" : "No";
+    row.cells[3].className = paid ? "paid-yes":"paid-no";
+    row.insertCell(4).innerText = paymentMethod;
+    const actionsCell = row.insertCell(5);
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.innerText = "Cancel Subscription";
+    cancelBtn.onclick = () => {
+        if(confirm("Are you sure you want to cancel this subscription?")){
+            row.remove();
+            const data = getParkingData();
+            data.subscribers = Array.from(subTable.rows).map(r=>({
+                carName:r.cells[0].innerText,
+                plate:r.cells[1].innerText,
+                validity:r.cells[2].innerText,
+                paid:r.cells[3].innerText==="Yes",
+                paymentMethod:r.cells[4].innerText
+            }));
+            saveParkingData(data);
+        }
+    };
+    actionsCell.appendChild(cancelBtn);
+
+    if(save){
+        const data = getParkingData();
+        if(!data.subscribers.some(s=>s.plate===plate)){
+            data.subscribers.push({carName, plate, validity, paid, paymentMethod});
+            saveParkingData(data);
+        }
+    }
+}
+
+// ------------------------
+// Add new subscriber
+// ------------------------
+addSub.addEventListener('click', () => {
+    const carName = prompt("Enter car name:");
+    if(!carName) return;
+    const plate = prompt("Enter plate number:");
+    if(!plate) return;
+    const subscriptionDays = prompt("Enter subscription validity in days:");
+    if(!subscriptionDays) return;
+    const balance = prompt("Enter payment (at least 40 BAM required):");
+    if(parseFloat(balance)<40){ alert("Insufficient funds!"); return; }
+    const paymentMethodPrompt = prompt("Choose payment method:\n1 = Card\n2 = SMS\n3 = Cash");
+    let methodName;
+    if(paymentMethodPrompt==="1") methodName="Card";
+    else if(paymentMethodPrompt==="2") methodName="SMS";
+    else if(paymentMethodPrompt==="3") methodName="Cash";
+    else { alert("Invalid payment method"); return; }
+
+    addSubscriberRow(carName, plate, subscriptionDays + " days", true, methodName);
+});
+
+loadSubscribers();
+
+// ------------------------
+// Header nav highlight & arrow nav
+// ------------------------
+const pages = ["index.html","dashboard.html","subscribers.html","reports.html","payments.html","occupied.html","solar.html"];
+let currentIndex = pages.indexOf(window.location.pathname.split("/").pop());
+function updateActiveLink(){
+    const navLinks = document.querySelectorAll('header nav a');
+    const currentPage = window.location.pathname.split("/").pop();
+    navLinks.forEach(link=>{
+        if(link.getAttribute('href')===currentPage) link.classList.add('active');
+        else link.classList.remove('active');
+    });
+}
+updateActiveLink();
+document.getElementById("prevPage").addEventListener("click",()=>{
+    currentIndex=(currentIndex-1+pages.length)%pages.length;
+    window.location.href=pages[currentIndex];
+});
+document.getElementById("nextPage").addEventListener("click",()=>{
+    currentIndex=(currentIndex+1)%pages.length;
+    window.location.href=pages[currentIndex];
+});
+document.addEventListener('keydown', e=>{
+    if(e.key==="ArrowRight"){ currentIndex=(currentIndex+1)%pages.length; window.location.href=pages[currentIndex]; }
+    else if(e.key==="ArrowLeft"){ currentIndex=(currentIndex-1+pages.length)%pages.length; window.location.href=pages[currentIndex]; }
+});
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartParkSarajevo - Occupied Slots</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+    /* ------------------------
+       Hero section added
+    ------------------------ */
+    .hero {
+        position: relative;
+        text-align: center;
+        margin: 30px 0;
+    }
+    .hero-img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        filter: brightness(60%);
+    }
+    .hero-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    /* ------------------------
+       Original styles
+    ------------------------ */
+    .parking-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 100px);
+        grid-gap: 20px;
+        justify-content: center;
+        margin-top: 50px;
+    }
+    .slot {
+        width: 100px;
+        height: 100px;
+        background-color: #2ecc71;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .slot.occupied { background-color: #e74c3c; }
+    .slot.solar { background-color: #f1c40f; }
+    .slot.solar.occupied { background-color: #e67e22; }
+    .slot:hover { transform: scale(1.05); }
+    .parking-instruction { text-align: center; margin-top: 20px; }
+    .free-button {
+        display: block;
+        margin: 30px auto 0 auto;
+        padding: 12px 25px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .free-button:hover { background-color: #2980b9; }
+</style>
+</head>
+<body class="dashboard">
+
+<header>
+    <div class="header-container">
+        <div class="header-left">
+            <div class="logo-text">SmartParkSarajevo</div>
+            <img src="images/logo123.png" alt="Logo" class="logo-img">
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="subscribers.html">Subscribers</a>
+            <a href="reports.html">Reports</a>
+            <a href="payments.html">Payments</a>
+            <a href="occupied.html">Occupied Slots</a>
+            <a href="solar.html">Solar Stats</a>
+        </nav>
+    </div>
+    <div class="header-right">Contact us: +387 61 234 567</div>
+</header>
+
+<div class="page-wrapper">
+    <div class="side left"></div>
+    <div class="main-content">
+
+        <!-- ------------------------
+             Hero section added
+        ------------------------ -->
+        <div class="hero">
+            <img src="images/occupied1.jpg" alt="Hero Image" class="hero-img" />
+            <div class="hero-text">Occupied Slots - SmartParkSarajevo™ 2026</div>
+        </div>
+
+        <section>
+            <h2>Parking Lot Overview</h2>
+            <p class="parking-instruction">Click on a slot to park a vehicle or free it. Subscriber and electric info is automatically applied.</p>
+            <div class="parking-grid" id="parkingGrid"></div>
+            <button class="free-button" id="freeButton">Free a Spot</button>
+        </section>
+    </div>
+    <div class="side right"></div>
+</div>
+
+<footer>
+    <div class="footer-left">
+        <a href="https://www.instagram.com" target="_blank">
+            <i class="fab fa-instagram"></i><span class="social-text">Instagram: @SmartParkSa</span>
+        </a>
+        <a href="https://www.facebook.com" target="_blank">
+            <i class="fab fa-facebook-f"></i><span class="social-text">Facebook: @SmartParkSa</span>
+        </a>
+    </div>
+    <div class="footer-center">
+        <button id="prevPage">&#8592;</button>
+        <button onclick="window.location.href='index.html'">&#8962;</button>
+        <button id="nextPage">&#8594;</button>
+    </div>
+    <div class="footer-right">
+        <span>SmartParkSarajevo &copy; 2026</span>
+    </div>
+</footer>
+
+<script>
+// ------------------------
+// Setup grid with numeration
+// ------------------------
+const grid = document.getElementById('parkingGrid');
+function createGridSlots(){
+    for(let i=0;i<20;i++){
+        const div = document.createElement('div');
+        div.classList.add('slot');
+        if(i >= 18) div.classList.add('solar'); // electric slots
+        div.dataset.slot = i;
+        div.innerHTML = `Slot ${i+1}`;
+        grid.appendChild(div);
+    }
+}
+createGridSlots();
+const slots = document.querySelectorAll('.slot');
+
+// ------------------------
+// Load parking data from localStorage
+// ------------------------
+if(!localStorage.getItem('parkingData')){
+    const parkingSlots = [];
+    for(let i=0;i<20;i++){
+        parkingSlots.push({occupied:false,plate:'',subscriber:false,electric:i>=18,isSolar:i>=18,entryTime:0});
+    }
+    localStorage.setItem('parkingData', JSON.stringify({
+        parkingSlots,
+        subscribers: [],
+        stats: {normalFree: 18, electricFree: 2}
+    }));
+}
+
+// ------------------------
+// Render slots based on parkingData
+// ------------------------
+function renderSlots(){
+    const data = JSON.parse(localStorage.getItem('parkingData'));
+    slots.forEach((slot,i)=>{
+        const slotData = data.parkingSlots[i];
+        slot.classList.remove('occupied');
+        slot.classList.remove('solar');
+        if(i>=18) slot.classList.add('solar');
+        if(slotData && slotData.occupied){
+            slot.classList.add('occupied');
+            slot.title = `${slotData.plate} (${slotData.subscriber ? 'Subscriber' : 'Normal'})`;
+        } else {
+            slot.title = "Free Slot";
+        }
+    });
+}
+renderSlots();
+
+// ------------------------
+// Click slot to park / free logic
+// ------------------------
+slots.forEach((slot, index) => {
+    slot.addEventListener('click', () => {
+        const data = JSON.parse(localStorage.getItem('parkingData'));
+        const slotData = data.parkingSlots[index];
+
+        if(slotData.occupied){
+            if(confirm(`Slot ${index+1} is occupied by ${slotData.plate}. Free it?`)){
+                if(!slotData.subscriber){
+                    const durationSec = Math.ceil((Date.now()-slotData.entryTime)/1000);
+                    const fee = Math.ceil(durationSec/30);
+                    let paymentOk = false;
+                    while(!paymentOk){
+                        const method = prompt(`Total fee: ${fee} BAM\nChoose payment method:\n1 = Card\n2 = SMS\n3 = Cash`);
+                        const entered = prompt(`Enter exact amount to pay:`);
+                        if(Number(entered)===fee && ["1","2","3"].includes(method)){
+                            slotData.paymentMethod = method==="1"?"Card":method==="2"?"SMS":"Cash";
+                            alert(`Payment of ${fee} BAM via ${slotData.paymentMethod} received.`);
+                            paymentOk = true;
+                        } else { alert("Incorrect amount or method. Payment required."); }
+                    }
+                } else {
+                    alert("Subscriber leaving. No payment required.");
+                }
+                slotData.occupied = false;
+                localStorage.setItem('parkingData', JSON.stringify(data));
+                renderSlots();
+            }
+            return;
+        }
+
+        // Park new vehicle
+        const plate = prompt("Enter plate number:");
+        if(!plate) return;
+
+        const isSubscriber = data.subscribers.some(s => s.plate === plate);
+        const isElectricSlot = index >= 18;
+        const vehicleIsElectric = confirm("Is this vehicle electric? OK=Yes, Cancel=No");
+
+        if(isElectricSlot && !vehicleIsElectric){ alert("This slot is reserved for electric vehicles!"); return; }
+        if(!isElectricSlot && vehicleIsElectric){ alert("Electric vehicles can only park in slots 19-20!"); return; }
+
+        data.parkingSlots[index] = {
+            plate,
+            subscriber: isSubscriber,
+            electric: vehicleIsElectric,
+            isSolar: isElectricSlot,
+            entryTime: Date.now(),
+            occupied: true
+        };
+        localStorage.setItem('parkingData', JSON.stringify(data));
+        renderSlots();
+        alert(`${plate} parked successfully in slot ${index+1}!`);
+    });
+});
+
+// ------------------------
+// Free button logic
+// ------------------------
+document.getElementById('freeButton').addEventListener('click',()=>{
+    const slotNum = prompt("Enter slot number to free (1-20):");
+    const num = parseInt(slotNum)-1;
+    if(isNaN(num) || num<0 || num>=slots.length) return;
+
+    const data = JSON.parse(localStorage.getItem('parkingData'));
+    const slotData = data.parkingSlots[num];
+    if(!slotData || !slotData.occupied){ alert("Slot already free."); return; }
+
+    if(!slotData.subscriber){
+        const durationSec = Math.ceil((Date.now()-slotData.entryTime)/1000);
+        const fee = Math.ceil(durationSec/30);
+        let paymentOk = false;
+        while(!paymentOk){
+            const method = prompt(`Total fee: ${fee} BAM\nChoose payment method:\n1 = Card\n2 = SMS\n3 = Cash`);
+            const entered = prompt(`Enter exact amount to pay:`);
+            if(Number(entered)===fee && ["1","2","3"].includes(method)){
+                slotData.paymentMethod = method==="1"?"Card":method==="2"?"SMS":"Cash";
+                alert(`Payment of ${fee} BAM via ${slotData.paymentMethod} received.`);
+                paymentOk = true;
+            } else { alert("Incorrect amount or method. Payment required."); }
+        }
+    } else {
+        alert("Subscriber leaving. No payment required.");
+    }
+    slotData.occupied = false;
+    localStorage.setItem('parkingData', JSON.stringify(data));
+    renderSlots();
+});
+
+// ------------------------
+// Header nav & footer arrows
+// ------------------------
+const pages = ["index.html","dashboard.html","subscribers.html","reports.html","payments.html","occupied.html","solar.html"];
+let currentIndex = pages.indexOf(window.location.pathname.split("/").pop());
+function updateActiveLink(){
+    const navLinks = document.querySelectorAll('header nav a');
+    const currentPage = window.location.pathname.split("/").pop();
+    navLinks.forEach(link=>{ link.classList.remove('active'); });
+    navLinks.forEach(link=>{ if(link.getAttribute('href')===currentPage) link.classList.add('active'); });
+}
+updateActiveLink();
+document.getElementById("prevPage").addEventListener("click",()=>{ currentIndex=(currentIndex-1+pages.length)%pages.length; window.location.href=pages[currentIndex]; });
+document.getElementById("nextPage").addEventListener("click",()=>{ currentIndex=(currentIndex+1)%pages.length; window.location.href=pages[currentIndex]; });
+document.addEventListener('keydown',e=>{ if(e.key==="ArrowRight"){ currentIndex=(currentIndex+1)%pages.length; window.location.href=pages[currentIndex]; } else if(e.key==="ArrowLeft"){ currentIndex=(currentIndex-1+pages.length)%pages.length; window.location.href=pages[currentIndex]; } });
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
+

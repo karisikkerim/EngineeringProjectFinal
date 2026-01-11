@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartParkSarajevo - Solar Stats</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        .hero {
+            position: relative;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .hero-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: brightness(60%);
+        }
+        .hero-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* INFO SECTION */
+        .solar-info {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 50px 0 70px;
+        }
+
+        .solar-box {
+            width: 100%;
+            background-color: #3498db;
+            color: white;
+            padding: 35px 50px;
+            border-radius: 14px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+        }
+
+        .solar-box h3 {
+            margin-bottom: 15px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .solar-box p {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body class="dashboard">
+<header>
+    <div class="header-container">
+        <div class="header-left">
+            <div class="logo-text">SmartParkSarajevo</div>
+            <img src="images/logo123.png" alt="Logo" class="logo-img">
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="subscribers.html">Subscribers</a>
+            <a href="reports.html">Reports</a>
+            <a href="payments.html">Payments</a>
+            <a href="occupied.html">Occupied Slots</a>
+            <a href="solar.html">Solar Stats</a>
+        </nav>
+    </div>
+    <div class="header-right">Contact us: +387 61 234 567</div>
+</header>
+
+<div class="page-wrapper">
+    <div class="side left"></div>
+
+    <div class="main-content">
+        <div class="hero">
+            <img src="images/solar1.jpg" alt="Hero Image" class="hero-img" />
+            <div class="hero-text">Solar Parking Stats - SmartParkSarajevo™ 2026</div>
+        </div>
+
+        <section>
+
+            <div class="solar-info">
+                <div class="solar-box">
+                    <h3>Solar Charging Infrastructure</h3>
+                    <p>
+                        SmartParkSarajevo integrates solar-powered charging canopies
+                        directly above selected parking spaces. These systems generate
+                        renewable energy throughout the day and supply parked vehicles
+                        with sustainable electric power.
+                    </p>
+                </div>
+
+                <div class="solar-box">
+                    <h3>Supported Vehicles & Usage</h3>
+                    <p>
+                        The solar charging system supports electric and hybrid vehicles
+                        using standard charging connectors. Charging is optimized for
+                        parking durations ranging from short stays to full-day parking.
+                    </p>
+                </div>
+
+                <div class="solar-box">
+                    <h3>Construction & Materials</h3>
+                    <p>
+                        The infrastructure is built using high-efficiency monocrystalline
+                        solar panels mounted on corrosion-resistant aluminum frames and
+                        reinforced steel supports to ensure long-term durability.
+                    </p>
+                </div>
+
+                <div class="solar-box">
+                    <h3>Environmental Benefits</h3>
+                    <p>
+                        By utilizing solar energy, SmartParkSarajevo reduces reliance on
+                        the electrical grid, lowers operational emissions, and contributes
+                        to a cleaner and more sustainable urban environment.
+                    </p>
+                </div>
+
+                <div class="solar-box">
+                    <h3>Future Development Plans</h3>
+                    <p>
+                        Planned upgrades include expanding solar-equipped parking zones,
+                        adding energy storage systems, and implementing detailed analytics
+                        for energy production and consumption monitoring.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="side right"></div>
+</div>
+
+<footer>
+    <div class="footer-left">
+        <a href="https://www.instagram.com" target="_blank">
+            <i class="fab fa-instagram"></i><span class="social-text">Instagram: @SmartParkSa</span>
+        </a>
+        <a href="https://www.facebook.com" target="_blank">
+            <i class="fab fa-facebook-f"></i><span class="social-text">Facebook: @SmartParkSa</span>
+        </a>
+    </div>
+    <div class="footer-center">
+        <button id="prevPage">&#8592;</button>
+        <button onclick="window.location.href='index.html'">&#8962;</button>
+        <button id="nextPage">&#8594;</button>
+    </div>
+    <div class="footer-right">
+        <span>SmartParkSarajevo &copy; 2026</span>
+    </div>
+</footer>
+
+<script>
+// Header nav & footer arrows (unchanged)
+const pages = ["index.html","dashboard.html","subscribers.html","reports.html","payments.html","occupied.html","solar.html"];
+let currentIndex = pages.indexOf(window.location.pathname.split("/").pop());
+
+function updateActiveLink(){
+    const navLinks=document.querySelectorAll('header nav a');
+    const currentPage=window.location.pathname.split("/").pop();
+    navLinks.forEach(link=>{
+        link.classList.remove('active');
+        if(link.getAttribute('href')===currentPage) link.classList.add('active');
+    });
+}
+updateActiveLink();
+
+document.getElementById("prevPage").addEventListener("click",()=>{
+    currentIndex=(currentIndex-1+pages.length)%pages.length;
+    window.location.href=pages[currentIndex];
+});
+document.getElementById("nextPage").addEventListener("click",()=>{
+    currentIndex=(currentIndex+1)%pages.length;
+    window.location.href=pages[currentIndex];
+});
+document.addEventListener('keydown',e=>{
+    if(e.key==="ArrowRight"){
+        currentIndex=(currentIndex+1)%pages.length;
+        window.location.href=pages[currentIndex];
+    } else if(e.key==="ArrowLeft"){
+        currentIndex=(currentIndex-1+pages.length)%pages.length;
+        window.location.href=pages[currentIndex];
+    }
+});
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
